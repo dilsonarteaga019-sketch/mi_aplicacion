@@ -2,10 +2,170 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Mi Aplicación</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibra</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;padding-bottom:78px}
+header{position:sticky;top:0;background:#000;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #262626;z-index:10}
+.logo{font-size:30px;font-weight:bold;font-style:italic}
+.icons{font-size:24px;display:flex;gap:16px}.icons span{cursor:pointer}
+.section{display:none}.active{display:block}
+.stories{display:flex;gap:15px;overflow-x:auto;padding:14px;border-bottom:1px solid #262626}
+.story{text-align:center;min-width:72px;cursor:pointer}
+.ring{width:66px;height:66px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#ff2e9a,#ff7a00,#7b2fff);margin:auto}
+.ring div{width:100%;height:100%;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;font-size:27px;border:3px solid #000}
+.post{border-bottom:1px solid #262626;padding-bottom:14px}
+.post-head{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(45deg,#ff2e9a,#7b2fff);display:flex;align-items:center;justify-content:center;font-weight:bold}
+.photo{height:380px;background:linear-gradient(135deg,#ff2e9a,#7b2fff,#00c2ff);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:bold}
+.actions{display:flex;justify-content:space-between;padding:10px 14px;font-size:26px}.left{display:flex;gap:16px}.actions span{cursor:pointer}
+.caption,.comments{padding:4px 14px;line-height:1.4}.comments{color:#ccc}
+input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;margin:7px 0}
+button{background:#0095f6;color:#fff;border:0;padding:10px 15px;border-radius:10px;font-weight:bold;margin:4px 2px}
+.dark{background:#262626}.pink{background:#ff2e9a}
+.card{background:#111;border:1px solid #262626;border-radius:14px;padding:14px;margin:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #262626;display:flex;justify-content:space-around;padding:12px;font-size:25px}
+nav span{cursor:pointer}
+.reel{height:520px;background:linear-gradient(180deg,#7b2fff,#ff2e9a);display:flex;align-items:end;padding:18px;font-size:24px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.grid div{height:120px;background:linear-gradient(135deg,#ff2e9a,#00c2ff);display:flex;align-items:center;justify-content:center;font-size:28px}
+.small{color:#aaa;font-size:13px}
+</style>
 </head>
 <body>
-<h1>Hola, esta es mi aplicación</h1>
-<p>Funciona correctamente.</p>
+
+<div id="auth" class="section active" style="padding:30px">
+<h1 style="font-size:48px;font-style:italic;text-align:center">Vibra</h1>
+<p style="text-align:center;color:#aaa">Entra o crea tu cuenta Vibra</p>
+<input id="user" placeholder="Usuario">
+<input id="pass" type="password" placeholder="Contraseña">
+<button style="width:100%" onclick="login()">Entrar / Crear cuenta</button>
+</div>
+
+<div id="app" style="display:none">
+<header><div class="logo">Vibra</div><div class="icons"><span onclick="show('notif')">♡</span><span onclick="show('chat')">➤</span><span onclick="logout()">⎋</span></div></header>
+
+<main id="home" class="section active">
+<h3 style="padding:12px">Para ti</h3>
+<div class="stories">
+<div class="story" onclick="story()"><div class="ring"><div>+</div></div><small>Tu historia</small></div>
+<div class="story" onclick="story()"><div class="ring"><div>😎</div></div><small>carlos</small></div>
+<div class="story" onclick="story()"><div class="ring"><div>🎵</div></div><small>maria</small></div>
+<div class="story" onclick="story()"><div class="ring"><div>🔥</div></div><small>juan</small></div>
+<div class="story" onclick="story()"><div class="ring"><div>⭐</div></div><small>ana</small></div>
+</div>
+<div id="feed"></div>
+</main>
+
+<main id="explore" class="section">
+<input placeholder="Buscar personas, hashtags y creadores cercanos">
+<div class="grid"><div>🔥</div><div>🎵</div><div>📸</div><div>🎬</div><div>⭐</div><div>🎉</div><div>🏖️</div><div>⚽</div><div>🎤</div></div>
+<div class="card"><b>Personas Vibra</b><br>carlos · maria · juan · ana<br><button onclick="follow(this)">Seguir</button></div>
+<div class="card"><b>Hashtags Vibra</b><br>#Vibra #Musica #Creadores #Tendencia</div>
+<div class="card"><b>Creadores cercanos</b><br>Creadores de tu zona en Vibra</div>
+<div class="card"><b>Comunidades Vibra</b><br>Música · Deportes · Negocios · Creadores<br><button>Unirse</button></div>
+<div class="card"><b>Eventos Vibra</b><br>Fiesta Vibra<br><button onclick="alert('Asistencia confirmada en Vibra')">Confirmar asistencia</button></div>
+</main>
+
+<main id="reels" class="section">
+<div class="reel">Vibra Reels 🔥<br><span onclick="like(this)">🤍</span> 💬 ➤</div>
+<div class="reel">Vibra Música 🎵<br><span onclick="like(this)">🤍</span> 💬 ➤</div>
+</main>
+
+<main id="create" class="section" style="padding:14px">
+<h2>Crear en Vibra</h2>
+<select id="type"><option>Foto</option><option>Video</option><option>Reel</option><option>Historia</option></select>
+<select id="filter"><option>Normal</option><option>Claro</option><option>Neón</option><option>Cine</option><option>Vintage</option><option>Naturaleza</option></select>
+<textarea id="caption" placeholder="Escribe tu publicación Vibra..."></textarea>
+<button onclick="publish()">Publicar</button>
+<button class="pink" onclick="ai()">IA creadora Vibra</button>
+<div id="aiBox"></div>
+</main>
+
+<main id="chat" class="section" style="padding:14px">
+<h2>Mensajes Vibra</h2>
+<div id="msgs"><div class="card"><b>carlos</b><br>Hola 👋</div></div>
+<input id="msg" placeholder="Mensaje Vibra...">
+<button onclick="send()">Enviar</button>
+<button onclick="addMsg('😂🔥⭐')">Emojis</button>
+<button onclick="addMsg('Sticker Vibra 🎉')">Sticker</button>
+<button onclick="addMsg('Foto Vibra 📸')">Foto</button>
+<button onclick="addMsg('Audio Vibra 🎙️')">Audio</button>
+<button onclick="addMsg('Grupo Vibra creado 👥')">Grupo</button>
+<button onclick="alert('Llamada Vibra simulada')">📞 Llamada</button>
+<button onclick="alert('Videollamada Vibra simulada')">📹 Videollamada</button>
+<button onclick="live()">🔴 En vivo Vibra</button>
+<div id="liveBox"></div>
+<div class="card"><b>Salas Vibra</b><br>Creadores · Música · Negocios<br><button>Entrar</button></div>
+</main>
+
+<main id="profile" class="section">
+<div style="padding:16px">
+<div style="display:flex;align-items:center;gap:20px">
+<div class="avatar" style="width:84px;height:84px;font-size:34px">V</div>
+<div style="display:flex;gap:20px;text-align:center">
+<div><b id="postsCount">0</b><br><small>publicaciones</small></div>
+<div><b>1.2K</b><br><small>seguidores</small></div>
+<div><b>340</b><br><small>seguidos</small></div>
+</div></div>
+<h3 id="name" style="margin-top:12px">Usuario Vibra</h3>
+<p>Perfil Vibra ✨</p>
+<p class="small">Historias destacadas: 🔥 🎵 ⭐ 🎉</p>
+<button class="dark" style="width:100%">Editar perfil</button>
+</div>
+<div class="card">⭐ <b>Puntos Vibra:</b> <span id="points">0</span><br><span class="small">Ganas puntos por publicar, comentar, compartir y dar like.</span></div>
+<div class="card">💰 <b>Billetera Vibra</b><br>Saldo: $25.000<br>Historial: +$5.000 · +$10.000 · -$2.000<br><button onclick="alert('Retiro Vibra simulado solicitado')">Retirar</button></div>
+<div class="card">🛍️ <b>Tienda Vibra</b><br>Marco Neón: 100 puntos · Filtro Cine Pro: 250 puntos<br><button onclick="buy()">Canjear puntos</button></div>
+<div class="card">📊 <b>Analíticas Vibra</b><br>Vistas: 12.5K · Alcance: 8.2K · Seguidores: +320 · Ingresos: $25.000</div>
+<div class="card">✅ <b>Verificación de creador Vibra</b><br>Estado: En revisión</div>
+<div class="card">🔒 <b>Confianza y seguridad Vibra</b><br>
+Cuenta privada <input type="checkbox"><br>
+Mensajes solo de seguidos <input type="checkbox"><br>
+Verificación en dos pasos <input type="checkbox"><br>
+<button onclick="alert('Reporte enviado en Vibra')">Reportar</button>
+<button onclick="alert('Usuario bloqueado en Vibra')">Bloquear</button></div>
+<div class="card">🛡️ <b>Centro de transparencia Vibra</b><br>Reglas · Reportes · Apelaciones · Ingresos · Control de datos</div>
+<div class="grid"><div>📸</div><div>🎬</div><div>🔥</div><div>🎵</div><div>⭐</div><div>🎉</div></div>
+</main>
+
+<main id="notif" class="section" style="padding:14px">
+<h2>Notificaciones Vibra</h2>
+<div class="card">❤️ A carlos le gustó tu publicación</div>
+<div class="card">💬 maria comentó tu publicación</div>
+<div class="card">⭐ Ganaste puntos Vibra</div>
+<div class="card">👥 juan empezó a seguirte</div>
+</main>
+
+<nav>
+<span onclick="show('home')">⌂</span>
+<span onclick="show('explore')">⌕</span>
+<span onclick="show('create')">⊞</span>
+<span onclick="show('reels')">▷</span>
+<span onclick="show('profile')">◉</span>
+</nav>
+</div>
+
+<script>
+let points=+localStorage.getItem('vpoints')||0;
+let posts=JSON.parse(localStorage.getItem('vposts')||'[]');
+function save(){localStorage.setItem('vpoints',points);localStorage.setItem('vposts',JSON.stringify(posts));let p=document.getElementById('points');if(p)p.textContent=points;let c=document.getElementById('postsCount');if(c)c.textContent=posts.length}
+function login(){let u=document.getElementById('user').value||'Usuario Vibra';localStorage.setItem('vuser',u);document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';document.getElementById('name').textContent=u;render()}
+function logout(){localStorage.removeItem('vuser');location.reload()}
+function show(id){document.querySelectorAll('#app .section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function addPoints(n){points+=n;save()}
+function like(el){el.textContent=el.textContent=='🤍'?'❤️':'🤍';addPoints(5)}
+function follow(el){el.textContent='Siguiendo';addPoints(10)}
+function story(){let a=prompt('Historia Vibra: escribe reacción, respuesta, encuesta, pregunta o música');if(a)alert('Historia Vibra: '+a)}
+function publish(){let t=document.getElementById('caption').value;if(!t)return alert('Escribe algo');posts.unshift({t,f:document.getElementById('filter').value,ty:document.getElementById('type').value,comments:[],activity:Date.now()});addPoints(20);render();show('home')}
+function render(){posts.sort((a,b)=>b.activity-a.activity);document.getElementById('feed').innerHTML=posts.map((p,i)=>`<div class="post"><div class="post-head"><div class="avatar">V</div><b>vibra.user</b><button class="dark" onclick="follow(this)">Seguir</button><span style="margin-left:auto">•••</span></div><div class="photo">VIBRA</div><div class="actions"><div class="left"><span onclick="like(this)">🤍</span><span onclick="commentPost(${i})">💬</span><span onclick="sharePost()">➤</span></div><span onclick="alert('Guardado en Vibra')">🔖</span></div><div class="caption"><b>vibra.user</b> ${p.t}<br><small>${p.ty} · Filtro ${p.f} · Modo prueba Vibra</small></div><div class="comments">${p.comments.map(c=>'💬 '+c).join('<br>')||'Sin comentarios todavía'}</div></div>`).join('')||'<div class="card">Crea tu primera publicación Vibra</div>';save()}
+function commentPost(i){let c=prompt('Añade un comentario Vibra');if(c){posts[i].comments.push(c);addPoints(10);render()}}
+function sharePost(){addPoints(10);alert('Compartido en Vibra')}
+function ai(){document.getElementById('aiBox').innerHTML='<div class="card">🤖 <b>IA creadora Vibra</b><br>Idea: publica tu mejor momento del día.<br>Texto: Hoy vibramos más fuerte 🔥<br>Hashtags: #Vibra #Creador #Tendencia<br>Subtítulos: Bienvenidos a Vibra<br>Traducción: Welcome to Vibra<br>Resumen: Contenido creado para crecer en Vibra.</div>'}
+function addMsg(m){document.getElementById('msgs').innerHTML+='<div class="card"><b>Tú</b><br>'+m+'</div>'}
+function send(){let m=document.getElementById('msg').value;if(m){addMsg(m);document.getElementById('msg').value='';addPoints(5)}}
+function live(){document.getElementById('liveBox').innerHTML='<div class="card">🔴 En vivo Vibra simulado<br>💬 Ana: ¡Qué buena vibra!<br>💬 Luis: Saludos 🔥</div>'}
+function buy(){if(points>=100){points-=100;alert('Canje Vibra realizado');save()}else alert('Te faltan puntos Vibra')}
+if(localStorage.getItem('vuser'))login();
+</script>
 </body>
 </html>
